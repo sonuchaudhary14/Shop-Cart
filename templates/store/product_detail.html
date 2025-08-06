@@ -1,0 +1,392 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} - ShopCart{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'store:home' %}">Home</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'store:product_list' %}">Products</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'store:product_list' %}?category={{ product.category.slug }}">{{ product.category.name }}</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ product.name }}</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <!-- Product Images -->
+        <div class="col-lg-6 mb-4">
+            <div class="product-gallery">
+                <div class="main-image mb-3">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" class="img-fluid rounded" alt="{{ product.name }}" id="mainImage">
+                    {% else %}
+                        <img src="{% static 'images/placeholder.svg' %}" class="img-fluid rounded" alt="{{ product.name }}" id="mainImage">
+                    {% endif %}
+                </div>
+                <div class="thumbnail-images d-flex gap-2">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" class="thumbnail-img active" alt="{{ product.name }}" style="width: 80px; height: 80px; object-fit: cover;">
+                    {% else %}
+                        <img src="{% static 'images/placeholder.svg' %}" class="thumbnail-img active" alt="{{ product.name }}" style="width: 80px; height: 80px; object-fit: cover;">
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Info -->
+        <div class="col-lg-6">
+            <div class="product-info">
+                <h1 class="mb-3">{{ product.name }}</h1>
+                
+                <!-- Rating -->
+                <div class="mb-3">
+                    <div class="text-warning mb-2">
+                        {% for i in "12345" %}
+                            {% if forloop.counter <= product.rating %}
+                                <i class="fas fa-star"></i>
+                            {% else %}
+                                <i class="far fa-star"></i>
+                            {% endif %}
+                        {% endfor %}
+                        <span class="text-muted ms-2">({{ product.num_reviews }} reviews)</span>
+                    </div>
+                </div>
+
+                <!-- Price -->
+                <div class="mb-4">
+                    {% if product.sale_price %}
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="text-decoration-line-through text-muted fs-5">Rs. {{ product.price }}</span>
+                            <span class="fs-2 fw-bold text-danger">Rs. {{ product.sale_price }}</span>
+                            <span class="badge bg-danger fs-6">-{{ product.discount_percentage }}%</span>
+                        </div>
+                    {% else %}
+                        <span class="fs-2 fw-bold text-dark">Rs. {{ product.price }}</span>
+                    {% endif %}
+                </div>
+
+                <!-- Stock Status -->
+                <div class="mb-4">
+                    {% if product.stock > 0 %}
+                        <span class="badge bg-success fs-6">
+                            <i class="fas fa-check me-1"></i>In Stock ({{ product.stock }} available)
+                        </span>
+                    {% else %}
+                        <span class="badge bg-danger fs-6">
+                            <i class="fas fa-times me-1"></i>Out of Stock
+                        </span>
+                    {% endif %}
+                </div>
+
+                <!-- Description -->
+                <div class="mb-4">
+                    <h5>Description</h5>
+                    <p class="text-muted">{{ product.description }}</p>
+                </div>
+
+                <!-- Add to Cart -->
+                {% if product.stock > 0 %}
+                    <div class="mb-4">
+                        <div class="row align-items-center">
+                            <div class="col-auto">
+                                <label class="form-label">Quantity:</label>
+                            </div>
+                            <div class="col-auto">
+                                <div class="input-group" style="width: 150px;">
+                                    <button class="btn btn-outline-secondary quantity-btn" type="button" onclick="changeQuantity(-1)">-</button>
+                                    <input type="number" class="form-control quantity-input" id="quantity" value="1" min="1" max="{{ product.stock }}">
+                                    <button class="btn btn-outline-secondary quantity-btn" type="button" onclick="changeQuantity(1)">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary btn-lg add-to-cart-btn" data-product-id="{{ product.id }}">
+                        <i class="fas fa-cart-plus me-2"></i>Add to Cart
+                    </button>
+                {% else %}
+                    <button class="btn btn-secondary btn-lg" disabled>
+                        <i class="fas fa-times me-2"></i>Out of Stock
+                    </button>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Details Tabs -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <ul class="nav nav-tabs" id="productTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="details-tab" data-bs-toggle="tab" data-bs-target="#details" type="button" role="tab">
+                        <i class="fas fa-info-circle me-2"></i>Details
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="reviews-tab" data-bs-toggle="tab" data-bs-target="#reviews" type="button" role="tab">
+                        <i class="fas fa-star me-2"></i>Reviews ({{ product.reviews.count }})
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="related-tab" data-bs-toggle="tab" data-bs-target="#related" type="button" role="tab">
+                        <i class="fas fa-th-large me-2"></i>Related Products
+                    </button>
+                </li>
+            </ul>
+            
+            <div class="tab-content" id="productTabsContent">
+                <!-- Details Tab -->
+                <div class="tab-pane fade show active" id="details" role="tabpanel">
+                    <div class="card mt-3">
+                        <div class="card-body">
+                            <h5>Product Details</h5>
+                            <p>{{ product.description }}</p>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6>Features:</h6>
+                                    <ul class="list-unstyled">
+                                        <li><i class="fas fa-check text-success me-2"></i>High quality materials</li>
+                                        <li><i class="fas fa-check text-success me-2"></i>Durable construction</li>
+                                        <li><i class="fas fa-check text-success me-2"></i>Modern design</li>
+                                        <li><i class="fas fa-check text-success me-2"></i>Easy to use</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>Specifications:</h6>
+                                    <ul class="list-unstyled">
+                                        <li><strong>Category:</strong> {{ product.category.name }}</li>
+                                        <li><strong>SKU:</strong> {{ product.slug|upper }}</li>
+                                        <li><strong>Stock:</strong> {{ product.stock }} units</li>
+                                        <li><strong>Rating:</strong> {{ product.rating }}/5</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reviews Tab -->
+                <div class="tab-pane fade" id="reviews" role="tabpanel">
+                    <div class="card mt-3">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <h5>Customer Reviews</h5>
+                                {% if user.is_authenticated %}
+                                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#reviewModal">
+                                        <i class="fas fa-plus me-2"></i>Write Review
+                                    </button>
+                                {% else %}
+                                    <a href="{% url 'login' %}" class="btn btn-outline-primary">
+                                        <i class="fas fa-sign-in-alt me-2"></i>Login to Review
+                                    </a>
+                                {% endif %}
+                            </div>
+
+                            {% if product.reviews.all %}
+                                {% for review in product.reviews.all %}
+                                    <div class="review-item border-bottom pb-3 mb-3">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <h6 class="mb-1">{{ review.user.username }}</h6>
+                                                <div class="text-warning mb-2">
+                                                    {% for i in "12345" %}
+                                                        {% if forloop.counter <= review.rating %}
+                                                            <i class="fas fa-star"></i>
+                                                        {% else %}
+                                                            <i class="far fa-star"></i>
+                                                        {% endif %}
+                                                    {% endfor %}
+                                                </div>
+                                            </div>
+                                            <small class="text-muted">{{ review.created_at|date:"M d, Y" }}</small>
+                                        </div>
+                                        <p class="mb-0">{{ review.comment }}</p>
+                                    </div>
+                                {% endfor %}
+                            {% else %}
+                                <div class="text-center py-4">
+                                    <i class="fas fa-star fa-3x text-muted mb-3"></i>
+                                    <h6>No reviews yet</h6>
+                                    <p class="text-muted">Be the first to review this product!</p>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Related Products Tab -->
+                <div class="tab-pane fade" id="related" role="tabpanel">
+                    <div class="card mt-3">
+                        <div class="card-body">
+                            <h5>Related Products</h5>
+                            <div class="row g-4">
+                                {% for related_product in related_products %}
+                                    <div class="col-md-6 col-lg-3">
+                                        <div class="card product-card h-100">
+                                            <div class="position-relative">
+                                                {% if related_product.image %}
+                                                    <img src="{{ related_product.image.url }}" class="card-img-top" alt="{{ related_product.name }}" style="height: 150px; object-fit: cover;">
+                                                {% else %}
+                                                    <img src="{% static 'images/placeholder.svg' %}" class="card-img-top" alt="{{ related_product.name }}" style="height: 150px; object-fit: cover;">
+                                                {% endif %}
+                                            </div>
+                                            <div class="card-body">
+                                                <h6 class="card-title">
+                                                    <a href="{% url 'store:product_detail' related_product.slug %}" class="text-decoration-none text-dark">
+                                                        {{ related_product.name }}
+                                                    </a>
+                                                </h6>
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <span class="fw-bold text-dark">Rs. {{ related_product.current_price }}</span>
+                                                    <div class="text-warning">
+                                                        {% for i in "12345" %}
+                                                            {% if forloop.counter <= related_product.rating %}
+                                                                <i class="fas fa-star"></i>
+                                                            {% else %}
+                                                                <i class="far fa-star"></i>
+                                                            {% endif %}
+                                                        {% endfor %}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% empty %}
+                                    <div class="col-12">
+                                        <p class="text-muted text-center">No related products found.</p>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Review Modal -->
+{% if user.is_authenticated %}
+<div class="modal fade" id="reviewModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Write a Review</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="reviewForm">
+                    <div class="mb-3">
+                        <label class="form-label">Rating</label>
+                        <div class="rating-input">
+                            <i class="far fa-star" data-rating="1"></i>
+                            <i class="far fa-star" data-rating="2"></i>
+                            <i class="far fa-star" data-rating="3"></i>
+                            <i class="far fa-star" data-rating="4"></i>
+                            <i class="far fa-star" data-rating="5"></i>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="reviewComment" class="form-label">Comment</label>
+                        <textarea class="form-control" id="reviewComment" rows="4" placeholder="Share your experience with this product..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="submitReview()">Submit Review</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let selectedRating = 0;
+
+function changeQuantity(delta) {
+    const input = document.getElementById('quantity');
+    const newValue = parseInt(input.value) + delta;
+    const max = parseInt(input.getAttribute('max'));
+    const min = parseInt(input.getAttribute('min'));
+    
+    if (newValue >= min && newValue <= max) {
+        input.value = newValue;
+    }
+}
+
+// Add to cart functionality
+$('.add-to-cart-btn').click(function() {
+    const productId = $(this).data('product-id');
+    const quantity = parseInt($('#quantity').val());
+    const button = $(this);
+    
+    $.ajax({
+        url: '{% url "store:add_to_cart" %}',
+        method: 'POST',
+        data: JSON.stringify({
+            product_id: productId,
+            quantity: quantity
+        }),
+        contentType: 'application/json',
+        headers: {
+            'X-CSRFToken': $('[name=csrfmiddlewaretoken]').val()
+        },
+        success: function(response) {
+            if (response.success) {
+                $('#cartBadge').text(response.cart_total_items);
+                button.html('<i class="fas fa-check me-2"></i>Added to Cart');
+                button.removeClass('btn-primary').addClass('btn-success');
+                
+                setTimeout(function() {
+                    button.html('<i class="fas fa-cart-plus me-2"></i>Add to Cart');
+                    button.removeClass('btn-success').addClass('btn-primary');
+                }, 2000);
+            }
+        },
+        error: function() {
+            alert('Error adding product to cart');
+        }
+    });
+});
+
+// Rating functionality
+$('.rating-input i').click(function() {
+    const rating = $(this).data('rating');
+    selectedRating = rating;
+    
+    $('.rating-input i').removeClass('fas').addClass('far');
+    $('.rating-input i').each(function(index) {
+        if (index < rating) {
+            $(this).removeClass('far').addClass('fas');
+        }
+    });
+});
+
+function submitReview() {
+    if (selectedRating === 0) {
+        alert('Please select a rating');
+        return;
+    }
+    
+    const comment = $('#reviewComment').val();
+    if (!comment.trim()) {
+        alert('Please write a comment');
+        return;
+    }
+    
+    // For now, just show a success message
+    alert('Review submitted successfully!');
+    $('#reviewModal').modal('hide');
+    $('#reviewForm')[0].reset();
+    selectedRating = 0;
+    $('.rating-input i').removeClass('fas').addClass('far');
+}
+</script>
+{% endblock %} 

@@ -1,0 +1,309 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Checkout - ShopCart{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <!-- Order Summary -->
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0 fw-bold">
+                        <i class="fas fa-shopping-cart me-2"></i>Order Summary
+                    </h4>
+                </div>
+                <div class="card-body">
+                    {% for item in cart_items %}
+                    <div class="d-flex align-items-center mb-3 p-3 border rounded">
+                        <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" 
+                             class="me-3" style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px;">
+                        <div class="flex-grow-1">
+                            <h6 class="mb-1 fw-bold">{{ item.product.name }}</h6>
+                            <p class="text-muted mb-1">Quantity: {{ item.quantity }}</p>
+                            <div class="price-display">
+                                {% if item.product.sale_price %}
+                                    <span class="original-price">Rs. {{ item.product.price }}</span>
+                                    <span class="sale-price ms-2">Rs. {{ item.product.sale_price }}</span>
+                                {% else %}
+                                    <span class="current-price">Rs. {{ item.product.price }}</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="text-end">
+                            <div class="fw-bold fs-5">Rs. {{ item.total_price }}</div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Promo Code Section -->
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-tag me-2"></i>Promo Code
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="promoCode" 
+                                       placeholder="Enter promo code" aria-label="Promo code">
+                                <button class="btn btn-success" type="button" id="applyPromoBtn">
+                                    <i class="fas fa-check me-1"></i>Apply
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <button class="btn btn-outline-primary w-100" type="button" id="collectPromoBtn">
+                                <i class="fas fa-gift me-1"></i>Collect Promo
+                            </button>
+                        </div>
+                    </div>
+                    <div id="promoMessage" class="mt-3" style="display: none;"></div>
+                </div>
+            </div>
+
+            <!-- Shipping Information -->
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-shipping-fast me-2"></i>Shipping Information
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form method="post" id="checkoutForm">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.first_name.id_for_label }}" class="form-label fw-bold">First Name *</label>
+                                {{ form.first_name }}
+                                {% if form.first_name.errors %}
+                                    <div class="text-danger small">{{ form.first_name.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.last_name.id_for_label }}" class="form-label fw-bold">Last Name *</label>
+                                {{ form.last_name }}
+                                {% if form.last_name.errors %}
+                                    <div class="text-danger small">{{ form.last_name.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.email.id_for_label }}" class="form-label fw-bold">Email *</label>
+                                {{ form.email }}
+                                {% if form.email.errors %}
+                                    <div class="text-danger small">{{ form.email.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.phone.id_for_label }}" class="form-label fw-bold">Phone *</label>
+                                {{ form.phone }}
+                                {% if form.phone.errors %}
+                                    <div class="text-danger small">{{ form.phone.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="{{ form.address.id_for_label }}" class="form-label fw-bold">Address *</label>
+                            {{ form.address }}
+                            {% if form.address.errors %}
+                                <div class="text-danger small">{{ form.address.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label for="{{ form.city.id_for_label }}" class="form-label fw-bold">City *</label>
+                                {{ form.city }}
+                                {% if form.city.errors %}
+                                    <div class="text-danger small">{{ form.city.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="{{ form.state.id_for_label }}" class="form-label fw-bold">State *</label>
+                                {{ form.state }}
+                                {% if form.state.errors %}
+                                    <div class="text-danger small">{{ form.state.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="{{ form.zip_code.id_for_label }}" class="form-label fw-bold">ZIP Code *</label>
+                                {{ form.zip_code }}
+                                {% if form.zip_code.errors %}
+                                    <div class="text-danger small">{{ form.zip_code.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="{{ form.country.id_for_label }}" class="form-label fw-bold">Country *</label>
+                            {{ form.country }}
+                            {% if form.country.errors %}
+                                <div class="text-danger small">{{ form.country.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order Total -->
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0 sticky-top" style="top: 100px;">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-calculator me-2"></i>Order Total
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Subtotal:</span>
+                        <span class="fw-bold">Rs. {{ cart.total_price }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Shipping:</span>
+                        <span class="fw-bold">Rs. 0.00</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2" id="discountRow" style="display: none;">
+                        <span class="text-success">Discount:</span>
+                        <span class="fw-bold text-success" id="discountAmount">-Rs. 0.00</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="fs-5 fw-bold">Total:</span>
+                        <span class="fs-5 fw-bold" id="finalTotal">Rs. {{ cart.total_price }}</span>
+                    </div>
+                    <button type="submit" form="checkoutForm" class="btn btn-primary btn-lg w-100 fw-bold">
+                        <i class="fas fa-lock me-2"></i>Place Order
+                    </button>
+                    <div class="text-center mt-3">
+                        <small class="text-muted">
+                            <i class="fas fa-shield-alt me-1"></i>Secure checkout powered by ShopCart
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+$(document).ready(function() {
+    let appliedPromo = null;
+    let originalTotal = {{ cart.total_price }};
+
+    // Apply promo code
+    $('#applyPromoBtn').click(function() {
+        const promoCode = $('#promoCode').val().trim();
+        if (!promoCode) {
+            showToast('Please enter a promo code', 'warning');
+            return;
+        }
+
+        const button = $(this);
+        const originalText = button.html();
+        
+        button.prop('disabled', true)
+              .html('<div class="loading-spinner me-2"></div>Applying...');
+
+        $.ajax({
+            url: '/apply-promo-code/',
+            method: 'POST',
+            data: JSON.stringify({
+                promo_code: promoCode,
+                cart_total: originalTotal
+            }),
+            contentType: 'application/json',
+            success: function(response) {
+                if (response.success) {
+                    appliedPromo = response.promo;
+                    updateOrderTotal(response.discount_amount);
+                    showPromoMessage('success', `Promo code applied! ${response.promo.description}`);
+                    showToast('✅ Promo code applied successfully!', 'success');
+                } else {
+                    showPromoMessage('error', response.message);
+                    showToast('❌ ' + response.message, 'error');
+                }
+            },
+            error: function() {
+                showToast('❌ Error applying promo code. Please try again.', 'error');
+            },
+            complete: function() {
+                button.prop('disabled', false).html(originalText);
+            }
+        });
+    });
+
+    // Collect promo code
+    $('#collectPromoBtn').click(function() {
+        const button = $(this);
+        const originalText = button.html();
+        
+        button.prop('disabled', true)
+              .html('<div class="loading-spinner me-2"></div>Collecting...');
+
+        $.ajax({
+            url: '/collect-promo-code/',
+            method: 'POST',
+            success: function(response) {
+                if (response.success) {
+                    $('#promoCode').val(response.promo_code);
+                    showToast('🎉 Promo code collected! ' + response.promo_code, 'success');
+                    showPromoMessage('success', `You collected: ${response.promo_code} - ${response.description}`);
+                } else {
+                    showToast('❌ ' + response.message, 'error');
+                }
+            },
+            error: function() {
+                showToast('❌ Error collecting promo code. Please try again.', 'error');
+            },
+            complete: function() {
+                button.prop('disabled', false).html(originalText);
+            }
+        });
+    });
+
+    function updateOrderTotal(discountAmount) {
+        const finalTotal = originalTotal - discountAmount;
+        $('#discountAmount').text('-Rs. ' + discountAmount.toFixed(2));
+        $('#finalTotal').text('Rs. ' + finalTotal.toFixed(2));
+        $('#discountRow').show();
+    }
+
+    function showPromoMessage(type, message) {
+        const messageDiv = $('#promoMessage');
+        messageDiv.removeClass('alert-success alert-danger alert-warning')
+                 .addClass('alert-' + (type === 'success' ? 'success' : type === 'error' ? 'danger' : 'warning'))
+                 .html(`<i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'exclamation-triangle'} me-2"></i>${message}`)
+                 .show();
+    }
+
+    // Form validation
+    $('#checkoutForm').on('submit', function(e) {
+        const requiredFields = $(this).find('[required]');
+        let isValid = true;
+        
+        requiredFields.each(function() {
+            if (!$(this).val().trim()) {
+                $(this).addClass('is-invalid');
+                isValid = false;
+            } else {
+                $(this).removeClass('is-invalid');
+            }
+        });
+        
+        if (!isValid) {
+            e.preventDefault();
+            showToast('Please fill in all required fields', 'error');
+            return false;
+        }
+    });
+});
+</script>
+{% endblock %} 

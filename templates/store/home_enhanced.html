@@ -1,0 +1,292 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}ShopCart - Your Online Shopping Destination{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section text-white py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <h1 class="display-4 fw-bold mb-4 text-high-contrast-white">Welcome to ShopCart</h1>
+                <p class="lead mb-4 text-high-contrast-white">Discover amazing products at unbeatable prices. Shop with confidence and enjoy fast, secure delivery to your doorstep.</p>
+                <div class="d-grid gap-3 d-sm-flex">
+                    <a href="{% url 'store:product_list' %}" class="btn btn-light btn-lg hover-scale">
+                        <i class="fas fa-shopping-bag me-2"></i>Shop Now
+                    </a>
+                    <a href="#featured" class="btn btn-outline-light btn-lg hover-scale">
+                        <i class="fas fa-star me-2"></i>Featured Products
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <div class="hero-image">
+                    <i class="fas fa-shopping-cart fa-8x text-white opacity-75"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Categories Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="text-gradient-primary fw-bold">Shop by Category</h2>
+            <p class="text-muted">Explore our wide range of product categories</p>
+        </div>
+        <div class="row g-4">
+            {% for category in categories %}
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="card category-card h-100 text-center hover-lift">
+                    <div class="card-body">
+                        <i class="fas fa-box fa-3x mb-3"></i>
+                        <h5 class="card-title">{{ category.name }}</h5>
+                        <a href="{% url 'store:product_list' %}?category={{ category.slug }}" class="stretched-link"></a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products Section -->
+<section id="featured" class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="text-gradient-primary fw-bold">Featured Products</h2>
+            <p class="text-muted">Handpicked products just for you</p>
+        </div>
+        <div class="row g-4">
+            {% for product in featured_products %}
+            <div class="col-6 col-md-6 col-lg-3">
+                <div class="card product-card h-100 hover-lift">
+                    <div class="position-relative">
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}" style="height: 200px; object-fit: cover;">
+                        {% else %}
+                            <img src="{% static 'images/placeholder.svg' %}" class="card-img-top" alt="{{ product.name }}" style="height: 200px; object-fit: cover;">
+                        {% endif %}
+                        {% if product.discount_percentage > 0 %}
+                            <span class="badge bg-danger position-absolute top-0 start-0 m-2">
+                                -{{ product.discount_percentage }}%
+                            </span>
+                        {% endif %}
+                        {% if product.is_featured %}
+                            <span class="badge bg-secondary position-absolute top-0 end-0 m-2">
+                                <i class="fas fa-star"></i> Featured
+                            </span>
+                        {% endif %}
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">{{ product.name }}</h5>
+                        <p class="card-text text-muted small">{{ product.description|truncatewords:10 }}</p>
+                        <div class="mt-auto">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="price-display">
+                                    {% if product.sale_price %}
+                                        <div class="original-price">Rs. {{ product.price }}</div>
+                                        <div class="sale-price">Rs. {{ product.sale_price }}</div>
+                                    {% else %}
+                                        <div class="current-price">Rs. {{ product.price }}</div>
+                                    {% endif %}
+                                </div>
+                                <div class="rating-stars">
+                                    {% for i in "12345" %}
+                                        {% if forloop.counter <= product.rating %}
+                                            <i class="fas fa-star"></i>
+                                        {% else %}
+                                            <i class="far fa-star"></i>
+                                        {% endif %}
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            <button class="btn btn-primary w-100 add-to-cart-btn hover-scale" data-product-id="{{ product.id }}">
+                                <i class="fas fa-cart-plus me-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4">
+            <a href="{% url 'store:product_list' %}" class="btn btn-outline-primary btn-lg hover-scale">
+                View All Products
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Latest Products Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="text-gradient-primary fw-bold">Latest Arrivals</h2>
+            <p class="text-muted">Fresh products added to our collection</p>
+        </div>
+        <div class="row g-4">
+            {% for product in latest_products %}
+            <div class="col-6 col-md-6 col-lg-3">
+                <div class="card product-card h-100 hover-lift">
+                    <div class="position-relative">
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}" style="height: 200px; object-fit: cover;">
+                        {% else %}
+                            <img src="{% static 'images/placeholder.svg' %}" class="card-img-top" alt="{{ product.name }}" style="height: 200px; object-fit: cover;">
+                        {% endif %}
+                        {% if product.discount_percentage > 0 %}
+                            <span class="badge bg-danger position-absolute top-0 start-0 m-2">
+                                -{{ product.discount_percentage }}%
+                            </span>
+                        {% endif %}
+                        <span class="badge bg-success position-absolute top-0 end-0 m-2">
+                            New
+                        </span>
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">{{ product.name }}</h5>
+                        <p class="card-text text-muted small">{{ product.description|truncatewords:10 }}</p>
+                        <div class="mt-auto">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="price-display">
+                                    {% if product.sale_price %}
+                                        <div class="original-price">Rs. {{ product.price }}</div>
+                                        <div class="sale-price">Rs. {{ product.sale_price }}</div>
+                                    {% else %}
+                                        <div class="current-price">Rs. {{ product.price }}</div>
+                                    {% endif %}
+                                </div>
+                                <div class="rating-stars">
+                                    {% for i in "12345" %}
+                                        {% if forloop.counter <= product.rating %}
+                                            <i class="fas fa-star"></i>
+                                        {% else %}
+                                            <i class="far fa-star"></i>
+                                        {% endif %}
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            <button class="btn btn-primary w-100 add-to-cart-btn hover-scale" data-product-id="{{ product.id }}">
+                                <i class="fas fa-cart-plus me-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5 bg-gradient-primary text-white">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold text-high-contrast-white">Why Choose ShopCart?</h2>
+            <p class="opacity-75 text-high-contrast-white">We provide the best shopping experience</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-6 col-md-3 text-center">
+                <div class="bg-white bg-opacity-10 rounded-3 p-4 h-100 hover-lift">
+                    <i class="fas fa-shipping-fast fa-3x mb-3 text-warning"></i>
+                    <h5 class="text-high-contrast-white">Fast Delivery</h5>
+                    <p class="small opacity-75 text-high-contrast-white">Free shipping on orders over Rs. 5000</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3 text-center">
+                <div class="bg-white bg-opacity-10 rounded-3 p-4 h-100 hover-lift">
+                    <i class="fas fa-shield-alt fa-3x mb-3 text-success"></i>
+                    <h5 class="text-high-contrast-white">Secure Payment</h5>
+                    <p class="small opacity-75 text-high-contrast-white">100% secure payment processing</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3 text-center">
+                <div class="bg-white bg-opacity-10 rounded-3 p-4 h-100 hover-lift">
+                    <i class="fas fa-undo fa-3x mb-3 text-info"></i>
+                    <h5 class="text-high-contrast-white">Easy Returns</h5>
+                    <p class="small opacity-75 text-high-contrast-white">30-day return policy</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3 text-center">
+                <div class="bg-white bg-opacity-10 rounded-3 p-4 h-100 hover-lift">
+                    <i class="fas fa-headset fa-3x mb-3 text-warning"></i>
+                    <h5 class="text-high-contrast-white">24/7 Support</h5>
+                    <p class="small opacity-75 text-high-contrast-white">Customer support always available</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 text-center">
+                <div class="card bg-gradient-secondary text-white hover-lift">
+                    <div class="card-body py-5">
+                        <h3 class="fw-bold mb-3 text-high-contrast-white">Stay Updated</h3>
+                        <p class="mb-4 text-high-contrast-white">Subscribe to our newsletter for exclusive offers and updates</p>
+                        <div class="row justify-content-center">
+                            <div class="col-md-8">
+                                <div class="input-group">
+                                    <input type="email" class="form-control" placeholder="Enter your email address">
+                                    <button class="btn btn-light hover-scale" type="button">
+                                        <i class="fas fa-paper-plane me-2"></i>Subscribe
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+$(document).ready(function() {
+    // Add to cart functionality
+    $('.add-to-cart-btn').click(function() {
+        const productId = $(this).data('product-id');
+        const button = $(this);
+        
+        $.ajax({
+            url: '{% url "store:add_to_cart" %}',
+            method: 'POST',
+            data: JSON.stringify({
+                product_id: productId,
+                quantity: 1
+            }),
+            contentType: 'application/json',
+            headers: {
+                'X-CSRFToken': $('[name=csrfmiddlewaretoken]').val()
+            },
+            success: function(response) {
+                if (response.success) {
+                    // Update cart badge
+                    $('#cartBadge').text(response.cart_total_items);
+                    
+                    // Show success message
+                    button.html('<i class="fas fa-check me-2"></i>Added to Cart');
+                    button.removeClass('btn-primary').addClass('btn-success');
+                    
+                    setTimeout(function() {
+                        button.html('<i class="fas fa-cart-plus me-2"></i>Add to Cart');
+                        button.removeClass('btn-success').addClass('btn-primary');
+                    }, 2000);
+                }
+            },
+            error: function() {
+                alert('Error adding product to cart');
+            }
+        });
+    });
+});
+</script>
+{% endblock %} 

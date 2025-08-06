@@ -1,0 +1,382 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}UI Enhancements Demo - ShopCart{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="text-gradient-primary fw-bold mb-3">ShopCart UI Enhancements Demo</h1>
+        <p class="lead text-muted">Showcasing improved attractiveness, responsiveness, and visibility</p>
+    </div>
+
+    <!-- Typography Section -->
+    <section class="mb-5">
+        <div class="card hover-lift">
+            <div class="card-header">
+                <h3 class="mb-0"><i class="fas fa-font me-2"></i>Enhanced Typography</h3>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h1>Heading 1 - Responsive</h1>
+                        <h2>Heading 2 - Enhanced</h2>
+                        <h3>Heading 3 - Visibility</h3>
+                        <h4>Heading 4 - Improved</h4>
+                        <h5>Heading 5 - Contrast</h5>
+                        <h6>Heading 6 - Better</h6>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="text-muted">This is muted text with enhanced visibility.</p>
+                        <p class="text-success">This is success text with better contrast.</p>
+                        <p class="text-danger">This is danger text with improved visibility.</p>
+                        <p class="text-warning">This is warning text with enhanced contrast.</p>
+                        <p class="text-info">This is info text with better readability.</p>
+                        <p class="text-dark">This is dark text with improved visibility.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Price Display Section -->
+    <section class="mb-5">
+        <div class="card hover-lift">
+            <div class="card-header">
+                <h3 class="mb-0"><i class="fas fa-tag me-2"></i>Enhanced Price Display</h3>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 text-center">
+                        <h5>Regular Price</h5>
+                        <div class="price-display">
+                            <div class="current-price">Rs. 1,999</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <h5>Sale Price</h5>
+                        <div class="price-display">
+                            <div class="original-price">Rs. 2,499</div>
+                            <div class="sale-price">Rs. 1,799</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <h5>High Value</h5>
+                        <div class="price-display">
+                            <div class="current-price">Rs. 15,999</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Star Ratings Section -->
+    <section class="mb-5">
+        <div class="card hover-lift">
+            <div class="card-header">
+                <h3 class="mb-0"><i class="fas fa-star me-2"></i>Enhanced Star Ratings</h3>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 text-center">
+                        <h6>5 Stars</h6>
+                        <div class="rating-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <h6>4 Stars</h6>
+                        <div class="rating-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <h6>3 Stars</h6>
+                        <div class="rating-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <h6>2 Stars</h6>
+                        <div class="rating-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Buttons Section -->
+    <section class="mb-5">
+        <div class="card hover-lift">
+            <div class="card-header">
+                <h3 class="mb-0"><i class="fas fa-mouse-pointer me-2"></i>Enhanced Buttons</h3>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <button class="btn btn-primary w-100 hover-scale">Primary Button</button>
+                    </div>
+                    <div class="col-md-3">
+                        <button class="btn btn-outline-primary w-100 hover-scale">Outline Button</button>
+                    </div>
+                    <div class="col-md-3">
+                        <button class="btn btn-success w-100 hover-scale">Success Button</button>
+                    </div>
+                    <div class="col-md-3">
+                        <button class="btn btn-danger w-100 hover-scale">Danger Button</button>
+                    </div>
+                    <div class="col-md-3">
+                        <button class="btn btn-warning w-100 hover-scale">Warning Button</button>
+                    </div>
+                    <div class="col-md-3">
+                        <button class="btn btn-info w-100 hover-scale">Info Button</button>
+                    </div>
+                    <div class="col-md-3">
+                        <button class="btn btn-secondary w-100 hover-scale">Secondary Button</button>
+                    </div>
+                    <div class="col-md-3">
+                        <button class="btn btn-dark w-100 hover-scale">Dark Button</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form Controls Section -->
+    <section class="mb-5">
+        <div class="card hover-lift">
+            <div class="card-header">
+                <h3 class="mb-0"><i class="fas fa-edit me-2"></i>Enhanced Form Controls</h3>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Text Input</label>
+                        <input type="text" class="form-control" placeholder="Enhanced text input">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Email Input</label>
+                        <input type="email" class="form-control" placeholder="Enhanced email input">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Select Dropdown</label>
+                        <select class="form-select">
+                            <option>Enhanced option 1</option>
+                            <option>Enhanced option 2</option>
+                            <option>Enhanced option 3</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Number Input</label>
+                        <input type="number" class="form-control" placeholder="Enhanced number input">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Textarea</label>
+                        <textarea class="form-control" rows="3" placeholder="Enhanced textarea with better visibility"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Badges Section -->
+    <section class="mb-5">
+        <div class="card hover-lift">
+            <div class="card-header">
+                <h3 class="mb-0"><i class="fas fa-certificate me-2"></i>Enhanced Badges</h3>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-2 text-center">
+                        <span class="badge bg-primary">Primary</span>
+                    </div>
+                    <div class="col-md-2 text-center">
+                        <span class="badge bg-secondary">Secondary</span>
+                    </div>
+                    <div class="col-md-2 text-center">
+                        <span class="badge bg-success">Success</span>
+                    </div>
+                    <div class="col-md-2 text-center">
+                        <span class="badge bg-danger">Danger</span>
+                    </div>
+                    <div class="col-md-2 text-center">
+                        <span class="badge bg-warning">Warning</span>
+                    </div>
+                    <div class="col-md-2 text-center">
+                        <span class="badge bg-info">Info</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alerts Section -->
+    <section class="mb-5">
+        <div class="card hover-lift">
+            <div class="card-header">
+                <h3 class="mb-0"><i class="fas fa-exclamation-triangle me-2"></i>Enhanced Alerts</h3>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-success">
+                    <i class="fas fa-check-circle me-2"></i>
+                    This is a success alert with enhanced visibility and better contrast.
+                </div>
+                <div class="alert alert-danger">
+                    <i class="fas fa-exclamation-circle me-2"></i>
+                    This is a danger alert with enhanced visibility and better contrast.
+                </div>
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    This is a warning alert with enhanced visibility and better contrast.
+                </div>
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle me-2"></i>
+                    This is an info alert with enhanced visibility and better contrast.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Responsive Test Section -->
+    <section class="mb-5">
+        <div class="card hover-lift">
+            <div class="card-header">
+                <h3 class="mb-0"><i class="fas fa-mobile-alt me-2"></i>Responsive Design Test</h3>
+            </div>
+            <div class="card-body">
+                <div class="row g-4">
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="card product-card h-100">
+                            <div class="position-relative">
+                                <img src="{% static 'images/placeholder.svg' %}" class="card-img-top" alt="Demo Product" style="height: 200px; object-fit: cover;">
+                                <span class="badge bg-danger position-absolute top-0 start-0 m-2">-20%</span>
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">Demo Product 1</h5>
+                                <p class="card-text text-muted small">This is a demo product to test responsive design and visibility.</p>
+                                <div class="mt-auto">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <div class="price-display">
+                                            <div class="original-price">Rs. 2,499</div>
+                                            <div class="sale-price">Rs. 1,999</div>
+                                        </div>
+                                        <div class="rating-stars">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-primary w-100 hover-scale">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="card product-card h-100">
+                            <div class="position-relative">
+                                <img src="{% static 'images/placeholder.svg' %}" class="card-img-top" alt="Demo Product" style="height: 200px; object-fit: cover;">
+                                <span class="badge bg-success position-absolute top-0 end-0 m-2">New</span>
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">Demo Product 2</h5>
+                                <p class="card-text text-muted small">Another demo product to showcase responsive design improvements.</p>
+                                <div class="mt-auto">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <div class="price-display">
+                                            <div class="current-price">Rs. 3,999</div>
+                                        </div>
+                                        <div class="rating-stars">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-primary w-100 hover-scale">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- High Contrast Section -->
+    <section class="mb-5">
+        <div class="card bg-gradient-primary text-white hover-lift">
+            <div class="card-header">
+                <h3 class="mb-0 text-high-contrast-white"><i class="fas fa-eye me-2"></i>High Contrast Test</h3>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h4 class="text-high-contrast-white">High Contrast Text</h4>
+                        <p class="text-high-contrast-white">This text uses high contrast styling for maximum visibility on dark backgrounds.</p>
+                        <button class="btn btn-light hover-scale">Light Button</button>
+                    </div>
+                    <div class="col-md-6">
+                        <h4 class="text-high-contrast-white">Enhanced Visibility</h4>
+                        <p class="text-high-contrast-white">All text and numbers are clearly visible with enhanced contrast ratios.</p>
+                        <div class="price-display">
+                            <div class="current-price text-high-contrast-white">Rs. 5,999</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Test Buttons -->
+    <div class="text-center">
+        <button class="btn btn-primary btn-lg me-3 hover-scale" onclick="showToast('✅ This is a success toast with enhanced visibility!', 'success')">
+            <i class="fas fa-check me-2"></i>Test Success Toast
+        </button>
+        <button class="btn btn-danger btn-lg me-3 hover-scale" onclick="showToast('❌ This is an error toast with enhanced visibility!', 'error')">
+            <i class="fas fa-times me-2"></i>Test Error Toast
+        </button>
+        <button class="btn btn-warning btn-lg hover-scale" onclick="showToast('⚠️ This is a warning toast with enhanced visibility!', 'warning')">
+            <i class="fas fa-exclamation-triangle me-2"></i>Test Warning Toast
+        </button>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+$(document).ready(function() {
+    // Demo functionality
+    $('.btn').click(function() {
+        if (!$(this).hasClass('hover-scale')) return;
+        
+        // Add click animation
+        $(this).css('transform', 'scale(0.95)');
+        setTimeout(() => {
+            $(this).css('transform', 'scale(1)');
+        }, 150);
+    });
+});
+</script>
+{% endblock %} 

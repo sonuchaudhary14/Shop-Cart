@@ -1,0 +1,2087 @@
+/* Enhanced CSS for ShopCart - Modern & Responsive Design */
+
+/* CSS Custom Properties for Enhanced Colors */
+:root {
+    --primary-color: #000000;
+    --primary-dark: #333333;
+    --primary-light: #666666;
+    --secondary-color: #888888;
+    --accent-color: #000000;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --info-color: #6c757d;
+    --dark-color: #000000;
+    --light-color: #ffffff;
+    --gray-50: #f8f9fa;
+    --gray-100: #e9ecef;
+    --gray-200: #dee2e6;
+    --gray-300: #ced4da;
+    --gray-400: #adb5bd;
+    --gray-500: #6c757d;
+    --gray-600: #495057;
+    --gray-700: #343a40;
+    --gray-800: #212529;
+    --gray-900: #000000;
+    --white: #ffffff;
+    --black: #000000;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.16);
+    --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.2);
+    --gradient-primary: linear-gradient(135deg, #000000 0%, #333333 100%);
+    --gradient-secondary: linear-gradient(135deg, #888888 0%, #666666 100%);
+    --gradient-success: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    --gradient-danger: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+    --gradient-warning: linear-gradient(135deg, #ffc107 0%, #e0a800 100%);
+    --gradient-dark: linear-gradient(135deg, #212529 0%, #000000 100%);
+    --gradient-light: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    --border-radius: 12px;
+    --border-radius-sm: 8px;
+    --border-radius-lg: 16px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Global Styles */
+* {
+    box-sizing: border-box;
+}
+
+/* Font Loading and Display */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+body {
+    font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    background: #ffffff;
+    min-height: 100vh;
+    color: #333333;
+    font-size: 16px;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-display: swap;
+}
+
+/* Enhanced Typography for Better Readability */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #000000;
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.025em;
+    text-rendering: optimizeLegibility;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+h1 { 
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+h2 { 
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+}
+h3 { 
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+    font-weight: 600;
+}
+h4 { 
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-weight: 600;
+}
+h5 { 
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    font-weight: 600;
+}
+h6 { 
+    font-size: clamp(0.9rem, 1.8vw, 1rem);
+    font-weight: 600;
+}
+
+p {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    margin-bottom: 1.25rem;
+    color: #555555;
+    font-weight: 400;
+    line-height: 1.7;
+    text-rendering: optimizeLegibility;
+    font-size: clamp(0.9rem, 2vw, 1rem);
+}
+
+/* Enhanced text visibility */
+.text-dark {
+    color: #000000 !important;
+    font-weight: 600;
+}
+
+.text-muted {
+    color: #6c757d !important;
+    font-weight: 500;
+}
+
+.text-success {
+    color: #28a745 !important;
+    font-weight: 600;
+}
+
+.text-danger {
+    color: #dc3545 !important;
+    font-weight: 600;
+}
+
+.text-warning {
+    color: #ffc107 !important;
+    font-weight: 600;
+}
+
+.text-info {
+    color: #6c757d !important;
+    font-weight: 600;
+}
+
+/* Enhanced Hero Section */
+.hero-section {
+    background: #000000;
+    position: relative;
+    overflow: hidden;
+    padding: 100px 0;
+    margin-bottom: 4rem;
+}
+
+.hero-section h1 {
+    font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+    text-rendering: optimizeLegibility;
+}
+
+.hero-section .lead {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    color: #cccccc;
+    font-size: 1.25rem;
+    font-weight: 400;
+    margin-bottom: 2rem;
+    line-height: 1.5;
+    text-rendering: optimizeLegibility;
+}
+
+/* Enhanced Product Cards with Better Visibility */
+.product-card {
+    transition: var(--transition);
+    border: 2px solid #f0f0f0;
+    box-shadow: var(--shadow-sm);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    background: #ffffff;
+    height: 100%;
+    position: relative;
+    margin-bottom: 1.5rem;
+    backdrop-filter: blur(10px);
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+    border-color: #000000;
+}
+
+.product-card .card-img-top {
+    transition: var(--transition);
+    height: 280px;
+    object-fit: cover;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    position: relative;
+}
+
+.product-card:hover .card-img-top {
+    transform: scale(1.05);
+}
+
+.product-card .card-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, #ffffff 0%, #fafafa 100%);
+}
+
+.product-card .card-body .mt-auto {
+    margin-top: auto;
+}
+
+.product-card .card-title {
+    font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    color: #000000;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    line-height: 1.4;
+    text-rendering: optimizeLegibility;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.product-card .card-title a {
+    color: inherit;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.product-card .card-title a:hover {
+    color: #333333;
+    text-decoration: underline;
+}
+
+.product-card .card-text {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    color: #555555;
+    font-size: clamp(0.85rem, 2vw, 0.95rem);
+    line-height: 1.6;
+    font-weight: 500;
+    text-rendering: optimizeLegibility;
+    margin-bottom: 1rem;
+}
+
+/* Enhanced Category Cards */
+.category-card {
+    transition: all 0.3s ease;
+    border: 1px solid #e9ecef;
+    box-shadow: var(--shadow-sm);
+    border-radius: 8px;
+    background: #ffffff;
+    text-align: center;
+    padding: 2rem 1rem;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+
+.category-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: #000000;
+}
+
+.category-card .card-body {
+    position: relative;
+    z-index: 2;
+    transition: color 0.3s ease;
+}
+
+.category-card:hover .card-body {
+    color: #ffffff;
+}
+
+.category-card:hover {
+    background: #000000;
+}
+
+.category-card:hover i {
+    color: #ffffff !important;
+}
+
+.category-card i {
+    transition: all 0.3s ease;
+    color: #000000;
+    margin-bottom: 1rem;
+}
+
+.category-card h5 {
+    font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    text-rendering: optimizeLegibility;
+}
+
+/* Enhanced Buttons with Better Visibility */
+.btn {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    border-radius: var(--border-radius-sm);
+    font-weight: 700;
+    transition: var(--transition);
+    padding: 12px 24px;
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+    text-transform: none;
+    letter-spacing: 0.025em;
+    font-size: clamp(0.9rem, 2vw, 1rem);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    text-rendering: optimizeLegibility;
+    box-shadow: var(--shadow-sm);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #000000 0%, #333333 100%);
+    color: #ffffff;
+    border: 2px solid #000000;
+    box-shadow: var(--shadow-md);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #333333 0%, #000000 100%);
+    border-color: #333333;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-outline-primary {
+    border: 2px solid #000000;
+    color: #000000;
+    background: transparent;
+    font-weight: 700;
+}
+
+.btn-outline-primary:hover {
+    background: linear-gradient(135deg, #000000 0%, #333333 100%);
+    border-color: #000000;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-success {
+    background: #28a745;
+    color: #ffffff;
+    border: 2px solid #28a745;
+}
+
+.btn-success:hover {
+    background: #20c997;
+    border-color: #20c997;
+    color: #ffffff;
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: #ffffff;
+    border: 2px solid #6c757d;
+}
+
+.btn-secondary:hover {
+    background: #5a6268;
+    border-color: #5a6268;
+    color: #ffffff;
+}
+
+.btn-danger {
+    background: #dc3545;
+    color: #ffffff;
+    border: 2px solid #dc3545;
+}
+
+.btn-danger:hover {
+    background: #c82333;
+    border-color: #c82333;
+    color: #ffffff;
+}
+
+.btn-outline-danger {
+    border: 2px solid #dc3545;
+    color: #dc3545;
+    background: transparent;
+}
+
+.btn-outline-danger:hover {
+    background: #dc3545;
+    border-color: #dc3545;
+    color: #ffffff;
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 0.875rem;
+    border-radius: 4px;
+}
+
+.btn-lg {
+    padding: 12px 24px;
+    font-size: 1.1rem;
+    border-radius: 8px;
+}
+
+/* Enhanced Navigation with Better Visibility */
+.navbar {
+    background: linear-gradient(135deg, #000000 0%, #333333 100%) !important;
+    box-shadow: var(--shadow-lg);
+    border-bottom: 2px solid #444444;
+    padding: 1rem 0;
+    backdrop-filter: blur(10px);
+}
+
+.navbar-brand {
+    font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 800;
+    color: #ffffff !important;
+    letter-spacing: -0.025em;
+    text-rendering: optimizeLegibility;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    transition: var(--transition);
+}
+
+.navbar-brand:hover {
+    color: #ffffff !important;
+    transform: scale(1.05);
+}
+
+.navbar-nav .nav-link {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    color: #ffffff !important;
+    font-weight: 600;
+    transition: var(--transition);
+    position: relative;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--border-radius-sm);
+    margin: 0 0.25rem;
+    text-rendering: optimizeLegibility;
+    font-size: clamp(0.9rem, 2vw, 1rem);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.navbar-nav .nav-link:hover {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+.navbar-nav .nav-link:active {
+    transform: translateY(0);
+}
+
+.input-group .form-control {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    border-radius: var(--border-radius-sm) 0 0 var(--border-radius-sm);
+    border: 2px solid #e0e0e0;
+    background: #ffffff;
+    padding: 12px 18px;
+    font-size: clamp(0.9rem, 2vw, 1rem);
+    text-rendering: optimizeLegibility;
+    font-weight: 500;
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+}
+
+.input-group .form-control:focus {
+    background: #ffffff;
+    border-color: #000000;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1), var(--shadow-md);
+    outline: none;
+}
+
+.input-group .btn {
+    border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) 0;
+    border: 2px solid #e0e0e0;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    color: #333333;
+    padding: 12px 18px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.input-group .btn:hover {
+    background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%);
+    color: #000000;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Enhanced Cards */
+.card {
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.card:hover {
+    box-shadow: var(--shadow-md);
+    border-color: #000000;
+}
+
+.card-header {
+    background: #000000;
+    color: #ffffff;
+    border-radius: 8px 8px 0 0 !important;
+    border: none;
+    font-weight: 600;
+    padding: 1rem 1.25rem;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    text-rendering: optimizeLegibility;
+}
+
+.card-body {
+    padding: 1.25rem;
+}
+
+/* Enhanced Form Controls with Better Visibility */
+.form-control, .form-select {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    border-radius: var(--border-radius-sm);
+    border: 2px solid #e0e0e0;
+    transition: var(--transition);
+    padding: 12px 18px;
+    background: #ffffff;
+    font-size: clamp(0.9rem, 2vw, 1rem);
+    text-rendering: optimizeLegibility;
+    font-weight: 500;
+    box-shadow: var(--shadow-sm);
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #000000;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1), var(--shadow-md);
+    background: #ffffff;
+    outline: none;
+    transform: translateY(-1px);
+}
+
+.form-label {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 700;
+    color: #000000;
+    margin-bottom: 0.75rem;
+    text-rendering: optimizeLegibility;
+    font-size: clamp(0.9rem, 2vw, 1rem);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.input-group-text {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    background: #f8f9fa;
+    border: 1px solid #ced4da;
+    border-right: none;
+    color: #666666;
+    font-weight: 500;
+    text-rendering: optimizeLegibility;
+}
+
+/* Enhanced Cart Badge */
+#cartBadge {
+    transition: var(--transition);
+    animation: pulse 0.6s ease-in-out;
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%) !important;
+    font-weight: 700;
+    font-size: clamp(0.7rem, 1.5vw, 0.8rem);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    text-rendering: optimizeLegibility;
+    box-shadow: var(--shadow-sm);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    border: 2px solid #ffffff;
+    min-width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.4); }
+    100% { transform: scale(1); }
+}
+
+#cartBadge.animate {
+    animation: pulse 0.6s ease-in-out;
+}
+
+#cartBadge:hover {
+    transform: scale(1.1);
+    box-shadow: var(--shadow-md);
+}
+
+/* Enhanced Alerts with Better Visibility */
+.alert {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    border-radius: var(--border-radius);
+    border: none;
+    box-shadow: var(--shadow-md);
+    animation: slideIn 0.3s ease-out;
+    padding: 1.25rem 1.5rem;
+    font-weight: 600;
+    text-rendering: optimizeLegibility;
+    font-size: clamp(0.9rem, 2vw, 1rem);
+    backdrop-filter: blur(10px);
+    border-left: 4px solid;
+    margin-bottom: 1.5rem;
+}
+
+.alert-success {
+    background: linear-gradient(135deg, rgba(40, 167, 69, 0.1) 0%, rgba(32, 201, 151, 0.1) 100%);
+    color: #155724;
+    border-left-color: #28a745;
+}
+
+.alert-danger {
+    background: linear-gradient(135deg, rgba(220, 53, 69, 0.1) 0%, rgba(200, 35, 51, 0.1) 100%);
+    color: #721c24;
+    border-left-color: #dc3545;
+}
+
+.alert-warning {
+    background: linear-gradient(135deg, rgba(255, 193, 7, 0.1) 0%, rgba(224, 168, 0, 0.1) 100%);
+    color: #856404;
+    border-left-color: #ffc107;
+}
+
+.alert-info {
+    background: linear-gradient(135deg, rgba(108, 117, 125, 0.1) 0%, rgba(90, 98, 104, 0.1) 100%);
+    color: #0c5460;
+    border-left-color: #6c757d;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Enhanced Pagination */
+.pagination .page-link {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    border-radius: 4px;
+    margin: 0 2px;
+    border: 1px solid #dee2e6;
+    color: #000000;
+    transition: all 0.3s ease;
+    background: #ffffff;
+    padding: 8px 12px;
+    font-weight: 500;
+    text-rendering: optimizeLegibility;
+}
+
+.pagination .page-link:hover {
+    background: #000000;
+    color: #ffffff;
+    border-color: #000000;
+}
+
+.pagination .page-item.active .page-link {
+    background: #000000;
+    border-color: #000000;
+    color: #ffffff;
+}
+
+/* Enhanced Footer */
+footer {
+    background: #000000;
+    color: #ffffff;
+    margin-top: auto;
+    padding: 3rem 0 2rem;
+}
+
+footer a {
+    color: #cccccc;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    font-weight: 500;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    text-rendering: optimizeLegibility;
+}
+
+footer a:hover {
+    color: #ffffff;
+}
+
+footer h5 {
+    font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    color: #ffffff;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    text-rendering: optimizeLegibility;
+}
+
+/* Cart Items */
+.cart-item {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+    border: 1px solid #e9ecef;
+}
+
+.cart-item:hover {
+    box-shadow: var(--shadow-md);
+    border-color: #000000;
+}
+
+/* Quantity Controls */
+.quantity-input {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    text-align: center;
+    border-radius: 4px;
+    border: 1px solid #ced4da;
+    font-weight: 600;
+    background: #ffffff;
+    padding: 6px 10px;
+    text-rendering: optimizeLegibility;
+}
+
+.quantity-input:focus {
+    border-color: #000000;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
+}
+
+.quantity-btn {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    border-radius: 4px;
+    border: 1px solid #ced4da;
+    background: #ffffff;
+    color: #000000;
+    transition: all 0.3s ease;
+    padding: 6px 10px;
+    font-weight: 600;
+    text-rendering: optimizeLegibility;
+}
+
+.quantity-btn:hover {
+    background: #000000;
+    color: #ffffff;
+    border-color: #000000;
+}
+
+/* Enhanced Price Display */
+.price-info {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 700;
+    text-rendering: optimizeLegibility;
+    font-size: clamp(0.9rem, 2vw, 1rem);
+}
+
+.price-info .fw-bold {
+    font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Enhanced Text Colors with Better Visibility */
+.text-danger {
+    color: #dc3545 !important;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(220, 53, 69, 0.1);
+}
+
+.text-success {
+    color: #28a745 !important;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(40, 167, 69, 0.1);
+}
+
+.text-warning {
+    color: #ffc107 !important;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(255, 193, 7, 0.1);
+}
+
+.text-info {
+    color: #6c757d !important;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(108, 117, 125, 0.1);
+}
+
+.text-primary {
+    color: #000000 !important;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.text-dark {
+    color: #000000 !important;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.text-muted {
+    color: #6c757d !important;
+    font-weight: 600;
+    text-shadow: 0 1px 2px rgba(108, 117, 125, 0.1);
+}
+
+/* Enhanced Badges with Better Visibility */
+.badge {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    border-radius: var(--border-radius-sm);
+    font-weight: 700;
+    padding: 8px 12px;
+    font-size: clamp(0.7rem, 1.5vw, 0.8rem);
+    letter-spacing: 0.025em;
+    text-rendering: optimizeLegibility;
+    box-shadow: var(--shadow-sm);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: var(--transition);
+}
+
+.badge:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-md);
+}
+
+.badge.bg-danger {
+    background: #dc3545 !important;
+}
+
+.badge.bg-success {
+    background: #28a745 !important;
+}
+
+.badge.bg-warning {
+    background: #ffc107 !important;
+    color: #000000;
+}
+
+.badge.bg-primary {
+    background: #000000 !important;
+}
+
+.badge.bg-secondary {
+    background: #6c757d !important;
+}
+
+.badge.bg-info {
+    background: #6c757d !important;
+}
+
+.badge.bg-dark {
+    background: #000000 !important;
+}
+
+/* Attractive Enhanced Modals */
+.modal-content {
+    border-radius: 16px;
+    border: none;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+    background: #ffffff;
+    backdrop-filter: blur(10px);
+    animation: modalSlideIn 0.3s ease-out;
+    overflow: hidden;
+}
+
+.modal.show .modal-dialog {
+    animation: modalSlideIn 0.3s ease-out;
+}
+
+.modal-header {
+    border-radius: 16px 16px 0 0;
+    background: linear-gradient(135deg, #000000 0%, #333333 100%);
+    color: #ffffff;
+    border: none;
+    padding: 1.5rem;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    text-rendering: optimizeLegibility;
+    position: relative;
+}
+
+.modal-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #28a745, #20c997, #17a2b8, #6f42c1);
+    border-radius: 16px 16px 0 0;
+}
+
+.modal-title {
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: -0.025em;
+}
+
+.modal-header .btn-close {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+}
+
+.modal-header .btn-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+.modal-footer {
+    border-radius: 0 0 16px 16px;
+    border: none;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 1.5rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.modal-body {
+    padding: 2rem;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    text-rendering: optimizeLegibility;
+    line-height: 1.6;
+    color: #333333;
+}
+
+/* Modal Animations */
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Modal Backdrop */
+.modal-backdrop {
+    backdrop-filter: blur(5px);
+    background: rgba(0, 0, 0, 0.5);
+}
+
+/* Custom Modal Types */
+.modal-success .modal-header {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+}
+
+.modal-success .modal-header::before {
+    background: linear-gradient(90deg, #28a745, #20c997);
+}
+
+.modal-error .modal-header {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+}
+
+.modal-error .modal-header::before {
+    background: linear-gradient(90deg, #dc3545, #c82333);
+}
+
+.modal-warning .modal-header {
+    background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%);
+}
+
+.modal-warning .modal-header::before {
+    background: linear-gradient(90deg, #ffc107, #e0a800);
+}
+
+.modal-info .modal-header {
+    background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+}
+
+.modal-info .modal-header::before {
+    background: linear-gradient(90deg, #6c757d, #5a6268);
+}
+
+/* Enhanced Breadcrumbs */
+.breadcrumb {
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    font-size: 0.9rem;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    text-rendering: optimizeLegibility;
+}
+
+.breadcrumb-item a {
+    color: #000000;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.breadcrumb-item a:hover {
+    color: #666666;
+}
+
+.breadcrumb-item.active {
+    color: #6c757d;
+    font-weight: 600;
+}
+
+/* Star Ratings */
+.text-warning {
+    color: #ffc107 !important;
+}
+
+/* Enhanced Responsive Design for Better Visibility */
+@media (max-width: 1200px) {
+    .hero-section h1 {
+        font-size: clamp(2.5rem, 4vw, 3rem);
+    }
+    
+    .product-card .card-img-top {
+        height: 240px;
+    }
+    
+    .product-card .card-title {
+        font-size: clamp(1rem, 2.2vw, 1.1rem);
+    }
+}
+
+@media (max-width: 992px) {
+    .hero-section {
+        padding: 80px 0;
+    }
+    
+    .hero-section h1 {
+        font-size: clamp(2rem, 3.5vw, 2.5rem);
+    }
+    
+    .navbar-brand {
+        font-size: clamp(1.3rem, 3vw, 1.5rem);
+    }
+    
+    .product-card .card-img-top {
+        height: 220px;
+    }
+    
+    .category-card {
+        padding: 1.5rem 1rem;
+    }
+    
+    .btn {
+        padding: 10px 18px;
+        font-size: clamp(0.85rem, 1.8vw, 0.9rem);
+    }
+    
+    .form-control, .form-select {
+        font-size: clamp(0.85rem, 1.8vw, 0.9rem);
+        padding: 10px 16px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 60px 0;
+        text-align: center;
+    }
+    
+    .hero-section h1 {
+        font-size: clamp(1.8rem, 3vw, 2rem);
+        margin-bottom: 1rem;
+        line-height: 1.3;
+    }
+    
+    .hero-section .lead {
+        font-size: clamp(0.9rem, 2vw, 1rem);
+        line-height: 1.6;
+    }
+    
+    .navbar-brand {
+        font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+    }
+    
+    .navbar-nav {
+        text-align: center;
+        margin-top: 1rem;
+    }
+    
+    .navbar-nav .nav-link {
+        font-size: clamp(0.85rem, 1.8vw, 0.9rem);
+        padding: 0.5rem 1rem;
+    }
+    
+    .input-group {
+        margin: 1rem 0;
+    }
+    
+    .input-group .form-control {
+        font-size: clamp(0.8rem, 1.6vw, 0.85rem);
+        padding: 8px 12px;
+    }
+    
+    .product-card {
+        margin-bottom: 1.5rem;
+    }
+    
+    .product-card .card-img-top {
+        height: 200px;
+    }
+    
+    .product-card .card-body {
+        padding: 1.25rem;
+    }
+    
+    .product-card .card-title {
+        font-size: clamp(0.9rem, 2vw, 1rem);
+        margin-bottom: 0.75rem;
+    }
+    
+    .product-card .card-text {
+        font-size: clamp(0.8rem, 1.6vw, 0.85rem);
+    }
+    
+    .category-card {
+        padding: 1.25rem;
+        margin-bottom: 1rem;
+    }
+    
+    .category-card i {
+        font-size: clamp(1.5rem, 3vw, 2rem) !important;
+    }
+    
+    .category-card h5 {
+        font-size: clamp(0.8rem, 1.8vw, 0.9rem);
+    }
+    
+    .btn {
+        padding: 8px 14px;
+        font-size: clamp(0.8rem, 1.6vw, 0.85rem);
+    }
+    
+    .btn-lg {
+        padding: 12px 24px;
+        font-size: clamp(0.9rem, 2vw, 1rem);
+    }
+    
+    .card {
+        margin-bottom: 1rem;
+    }
+    
+    .cart-item {
+        padding: 1.25rem;
+    }
+    
+    .cart-item .row {
+        text-align: center;
+    }
+    
+    .cart-item .col-md-2,
+    .cart-item .col-md-4 {
+        margin-bottom: 1rem;
+    }
+    
+    .form-control, .form-select {
+        padding: 10px 14px;
+        font-size: clamp(0.8rem, 1.6vw, 0.85rem);
+    }
+    
+    .form-label {
+        font-size: clamp(0.8rem, 1.6vw, 0.85rem);
+    }
+    
+    .modal-dialog {
+        margin: 1rem;
+    }
+    
+    .breadcrumb {
+        font-size: clamp(0.8rem, 1.6vw, 0.85rem);
+    }
+    
+    .badge {
+        font-size: clamp(0.65rem, 1.4vw, 0.7rem);
+        padding: 6px 10px;
+    }
+    
+    .pagination .page-link {
+        padding: 8px 12px;
+        font-size: clamp(0.8rem, 1.6vw, 0.85rem);
+    }
+    
+    .alert {
+        font-size: clamp(0.8rem, 1.6vw, 0.85rem);
+        padding: 1rem 1.25rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-section h1 {
+        font-size: clamp(1.5rem, 2.5vw, 1.8rem);
+        line-height: 1.2;
+    }
+    
+    .hero-section .lead {
+        font-size: clamp(0.8rem, 1.8vw, 0.9rem);
+    }
+    
+    .hero-section .btn {
+        display: block;
+        width: 100%;
+        margin-bottom: 1rem;
+        font-size: clamp(0.8rem, 1.8vw, 0.9rem);
+        padding: 10px 16px;
+    }
+    
+    .navbar-brand {
+        font-size: clamp(1rem, 2.2vw, 1.2rem);
+    }
+    
+    .navbar-nav .nav-link {
+        font-size: clamp(0.75rem, 1.6vw, 0.8rem);
+        padding: 0.4rem 0.8rem;
+    }
+    
+    .product-card .card-img-top {
+        height: 180px;
+    }
+    
+    .product-card .card-body {
+        padding: 1rem;
+    }
+    
+    .product-card .card-title {
+        font-size: clamp(0.85rem, 1.8vw, 1rem);
+        margin-bottom: 0.5rem;
+    }
+    
+    .product-card .card-text {
+        font-size: clamp(0.75rem, 1.4vw, 0.8rem);
+        margin-bottom: 0.75rem;
+    }
+    
+    .category-card {
+        padding: 1rem;
+    }
+    
+    .category-card h5 {
+        font-size: clamp(0.75rem, 1.6vw, 0.9rem);
+    }
+    
+    .category-card i {
+        font-size: clamp(1.2rem, 2.5vw, 1.5rem) !important;
+    }
+    
+    .btn {
+        padding: 8px 12px;
+        font-size: clamp(0.75rem, 1.6vw, 0.8rem);
+    }
+    
+    .btn-lg {
+        padding: 10px 20px;
+        font-size: clamp(0.8rem, 1.8vw, 0.9rem);
+    }
+    
+    .form-control, .form-select {
+        padding: 8px 12px;
+        font-size: clamp(0.75rem, 1.6vw, 0.8rem);
+    }
+    
+    .form-label {
+        font-size: clamp(0.75rem, 1.6vw, 0.8rem);
+        margin-bottom: 0.5rem;
+    }
+    
+    .cart-item {
+        padding: 1rem;
+    }
+    
+    .cart-item .row {
+        margin: 0;
+    }
+    
+    .cart-item .col-md-2,
+    .cart-item .col-md-4 {
+        padding: 0.5rem;
+    }
+    
+    .quantity-input {
+        width: 60px;
+        font-size: clamp(0.7rem, 1.4vw, 0.75rem);
+        padding: 4px 6px;
+    }
+    
+    .quantity-btn {
+        padding: 4px 8px;
+        font-size: clamp(0.7rem, 1.4vw, 0.75rem);
+    }
+    
+    .modal-dialog {
+        margin: 0.5rem;
+    }
+    
+    .modal-body {
+        padding: 1rem;
+    }
+    
+    .modal-title {
+        font-size: clamp(0.9rem, 2vw, 1rem);
+    }
+    
+    .breadcrumb {
+        font-size: clamp(0.7rem, 1.4vw, 0.75rem);
+    }
+    
+    .badge {
+        font-size: clamp(0.6rem, 1.2vw, 0.65rem);
+        padding: 4px 8px;
+    }
+    
+    .pagination .page-link {
+        padding: 6px 10px;
+        font-size: clamp(0.7rem, 1.4vw, 0.75rem);
+    }
+    
+    .alert {
+        font-size: clamp(0.75rem, 1.6vw, 0.8rem);
+        padding: 0.75rem 1rem;
+    }
+    
+    .card-header {
+        padding: 0.75rem;
+        font-size: clamp(0.8rem, 1.8vw, 0.9rem);
+    }
+    
+    .card-body {
+        padding: 0.75rem;
+    }
+    
+    .input-group .form-control {
+        font-size: clamp(0.7rem, 1.4vw, 0.75rem);
+        padding: 6px 10px;
+    }
+    
+    .input-group .btn {
+        font-size: clamp(0.7rem, 1.4vw, 0.75rem);
+        padding: 6px 10px;
+    }
+}
+
+/* Extra Small Devices */
+@media (max-width: 480px) {
+    .hero-section h1 {
+        font-size: 1.5rem;
+    }
+    
+    .hero-section .lead {
+        font-size: 0.9rem;
+    }
+    
+    .product-card .card-img-top {
+        height: 140px;
+    }
+    
+    .product-card .card-title {
+        font-size: 0.9rem;
+    }
+    
+    .product-card .card-text {
+        font-size: 0.8rem;
+    }
+    
+    .category-card h5 {
+        font-size: 0.8rem;
+    }
+    
+    .btn {
+        padding: 4px 8px;
+        font-size: 0.75rem;
+    }
+    
+    .form-control, .form-select {
+        font-size: 0.8rem;
+    }
+    
+    .navbar-brand {
+        font-size: 1.1rem;
+    }
+    
+    .cart-item {
+        font-size: 0.9rem;
+    }
+    
+    .quantity-input {
+        width: 50px;
+        font-size: 0.75rem;
+    }
+    
+    .modal-title {
+        font-size: 1.1rem;
+    }
+    
+    .breadcrumb {
+        font-size: 0.75rem;
+    }
+}
+
+/* Landscape Orientation */
+@media (max-height: 500px) and (orientation: landscape) {
+    .hero-section {
+        padding: 20px 0;
+    }
+    
+    .hero-section h1 {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .hero-section .lead {
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+    
+    .modal-dialog {
+        margin: 0.5rem;
+    }
+}
+
+/* High DPI Displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .product-card .card-img-top {
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .navbar,
+    .btn,
+    .modal,
+    .footer {
+        display: none !important;
+    }
+    
+    .product-card {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+    
+    .hero-section {
+        background: none !important;
+        color: black !important;
+    }
+}
+
+/* Accessibility Improvements */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Focus States for Accessibility */
+.btn:focus,
+.form-control:focus,
+.form-select:focus {
+    outline: 2px solid #000000;
+    outline-offset: 2px;
+}
+
+/* Loading States */
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* Attractive Toast Notifications */
+.toast {
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    text-rendering: optimizeLegibility;
+    border: none;
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.95);
+    border-left: 4px solid #000000;
+    animation: slideInRight 0.3s ease-out;
+    max-width: 400px;
+    margin: 1rem;
+}
+
+.toast.show {
+    animation: slideInRight 0.3s ease-out;
+}
+
+.toast.hide {
+    animation: slideOutRight 0.3s ease-in;
+}
+
+.toast-header {
+    background: transparent;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    padding: 1rem 1.25rem 0.75rem;
+    border-radius: 12px 12px 0 0;
+}
+
+.toast-body {
+    padding: 1rem 1.25rem;
+    font-weight: 500;
+    color: #333333;
+    line-height: 1.5;
+}
+
+.toast-success {
+    border-left-color: #28a745;
+    background: rgba(40, 167, 69, 0.05);
+}
+
+.toast-success .toast-header {
+    color: #28a745;
+}
+
+.toast-error {
+    border-left-color: #dc3545;
+    background: rgba(220, 53, 69, 0.05);
+}
+
+.toast-error .toast-header {
+    color: #dc3545;
+}
+
+.toast-warning {
+    border-left-color: #ffc107;
+    background: rgba(255, 193, 7, 0.05);
+}
+
+.toast-warning .toast-header {
+    color: #ffc107;
+}
+
+.toast-info {
+    border-left-color: #6c757d;
+    background: rgba(108, 117, 125, 0.05);
+}
+
+.toast-info .toast-header {
+    color: #6c757d;
+}
+
+/* Toast Animations */
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOutRight {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+/* Toast Container */
+.toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+.toast-container .toast {
+    pointer-events: auto;
+    margin-bottom: 0.5rem;
+}
+
+/* Custom Toast Icons */
+.toast-icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 0.75rem;
+}
+
+.toast-success .toast-icon {
+    background: #28a745;
+    color: white;
+}
+
+.toast-error .toast-icon {
+    background: #dc3545;
+    color: white;
+}
+
+.toast-warning .toast-icon {
+    background: #ffc107;
+    color: #000000;
+}
+
+.toast-info .toast-icon {
+    background: #6c757d;
+    color: white;
+}
+
+/* Dropdown Enhancements */
+.dropdown-menu {
+    border-radius: 6px;
+    border: 1px solid #e9ecef;
+    box-shadow: var(--shadow-md);
+    background: #ffffff;
+    padding: 0.5rem;
+}
+
+.dropdown-item {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    border-radius: 4px;
+    margin: 2px 0;
+    transition: all 0.2s ease;
+    color: #333333;
+    padding: 0.5rem 0.75rem;
+    font-weight: 500;
+    text-rendering: optimizeLegibility;
+}
+
+.dropdown-item:hover {
+    background: #000000;
+    color: #ffffff;
+}
+
+/* Tab Enhancements */
+.nav-tabs {
+    border-bottom: 1px solid #dee2e6;
+}
+
+.nav-tabs .nav-link {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    border: none;
+    border-radius: 6px 6px 0 0;
+    color: #666666;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    margin-right: 5px;
+    padding: 0.75rem 1.25rem;
+    text-rendering: optimizeLegibility;
+}
+
+.nav-tabs .nav-link.active {
+    background: #000000;
+    color: #ffffff;
+    border: none;
+}
+
+.nav-tabs .nav-link:hover {
+    background: #f8f9fa;
+    color: #000000;
+}
+
+/* Empty State Styling */
+.empty-state {
+    text-align: center;
+    padding: 4rem 1rem;
+    color: #666666;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    text-rendering: optimizeLegibility;
+}
+
+.empty-state i {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    opacity: 0.5;
+    color: #adb5bd;
+}
+
+.empty-state h4 {
+    color: #333333;
+    margin-bottom: 1rem;
+}
+
+/* Spinner Enhancements */
+.spinner-border {
+    width: 2rem;
+    height: 2rem;
+    border-width: 0.25em;
+    color: #000000;
+}
+
+/* Additional Popup Styles */
+
+/* Custom Alert Styles */
+.alert {
+    border-radius: 12px;
+    border: none;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.95);
+    border-left: 4px solid;
+    animation: slideInDown 0.3s ease-out;
+    margin-bottom: 1rem;
+    padding: 1rem 1.25rem;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    text-rendering: optimizeLegibility;
+}
+
+.alert-success {
+    border-left-color: #28a745;
+    background: rgba(40, 167, 69, 0.05);
+    color: #155724;
+}
+
+.alert-danger {
+    border-left-color: #dc3545;
+    background: rgba(220, 53, 69, 0.05);
+    color: #721c24;
+}
+
+.alert-warning {
+    border-left-color: #ffc107;
+    background: rgba(255, 193, 7, 0.05);
+    color: #856404;
+}
+
+.alert-info {
+    border-left-color: #6c757d;
+    background: rgba(108, 117, 125, 0.05);
+    color: #0c5460;
+}
+
+/* Alert Animations */
+@keyframes slideInDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Popup Overlay */
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    z-index: 9998;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Custom Popup Box */
+.popup-box {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    animation: popupSlideIn 0.3s ease-out;
+    position: relative;
+}
+
+@keyframes popupSlideIn {
+    from {
+        transform: scale(0.8) translateY(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
+}
+
+.popup-header {
+    background: linear-gradient(135deg, #000000 0%, #333333 100%);
+    color: #ffffff;
+    padding: 1.5rem;
+    border-radius: 16px 16px 0 0;
+    position: relative;
+}
+
+.popup-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #28a745, #20c997, #17a2b8, #6f42c1);
+    border-radius: 16px 16px 0 0;
+}
+
+.popup-title {
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: -0.025em;
+    margin: 0;
+}
+
+.popup-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: #ffffff;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.popup-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+.popup-body {
+    padding: 2rem;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    text-rendering: optimizeLegibility;
+    line-height: 1.6;
+    color: #333333;
+}
+
+.popup-footer {
+    padding: 1.5rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 0 0 16px 16px;
+    display: flex;
+    gap: 0.75rem;
+    justify-content: flex-end;
+}
+
+/* Toast Enhancements */
+.toast {
+    border-radius: 6px;
+    box-shadow: var(--shadow-md);
+}
+
+/* Additional Color Utilities */
+.bg-gradient-primary {
+    background: var(--gradient-primary) !important;
+}
+
+.bg-gradient-secondary {
+    background: var(--gradient-secondary) !important;
+}
+
+.bg-gradient-success {
+    background: var(--gradient-success) !important;
+}
+
+.bg-gradient-danger {
+    background: var(--gradient-danger) !important;
+}
+
+.bg-gradient-warning {
+    background: var(--gradient-warning) !important;
+}
+
+.bg-gradient-dark {
+    background: var(--gradient-dark) !important;
+}
+
+.bg-gradient-light {
+    background: var(--gradient-light) !important;
+}
+
+/* Enhanced Number Visibility */
+.fs-1, .fs-2, .fs-3, .fs-4, .fs-5, .fs-6 {
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.fw-bold {
+    font-weight: 700 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.fw-semibold {
+    font-weight: 600 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+/* Enhanced Price Display */
+.price-display {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    letter-spacing: -0.025em;
+}
+
+.price-display .original-price {
+    text-decoration: line-through;
+    color: #6c757d;
+    font-weight: 500;
+    font-size: 0.9em;
+}
+
+.price-display .sale-price {
+    color: #dc3545;
+    font-size: 1.2em;
+    font-weight: 800;
+}
+
+.price-display .current-price {
+    color: #000000;
+    font-size: 1.2em;
+    font-weight: 800;
+}
+
+/* Enhanced Star Ratings */
+.rating-stars {
+    color: #ffc107;
+    text-shadow: 0 1px 2px rgba(255, 193, 7, 0.2);
+}
+
+.rating-stars .fas {
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+}
+
+/* Enhanced Loading States */
+.loading-spinner {
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #000000;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Enhanced Focus States */
+.btn:focus,
+.form-control:focus,
+.form-select:focus {
+    outline: 2px solid #000000;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Enhanced Hover Effects */
+.hover-scale {
+    transition: var(--transition);
+}
+
+.hover-scale:hover {
+    transform: scale(1.05);
+}
+
+.hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Enhanced Text Contrast */
+.text-high-contrast {
+    color: #000000 !important;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+.text-high-contrast-white {
+    color: #ffffff !important;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* Hover Effects */
+.hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Text Gradients */
+.text-gradient-primary {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Border Gradients */
+.border-gradient-primary {
+    border: 2px solid;
+    border-image: var(--gradient-primary) 1;
+}
+
+/* Section Spacing */
+section {
+    padding: 4rem 0;
+}
+
+section:first-of-type {
+    padding-top: 2rem;
+}
+
+/* Container Enhancements */
+.container {
+    max-width: 1200px;
+}
+
+/* Grid Enhancements */
+.row {
+    margin-left: -0.75rem;
+    margin-right: -0.75rem;
+}
+
+.col, .col-1, .col-2, .col-3, .col-4, .col-5, .col-6, .col-7, .col-8, .col-9, .col-10, .col-11, .col-12,
+.col-auto, .col-sm, .col-sm-1, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6, .col-sm-7, .col-sm-8, .col-sm-9, .col-sm-10, .col-sm-11, .col-sm-12,
+.col-sm-auto, .col-md, .col-md-1, .col-md-2, .col-md-3, .col-md-4, .col-md-5, .col-md-6, .col-md-7, .col-md-8, .col-md-9, .col-md-10, .col-md-11, .col-md-12,
+.col-md-auto, .col-lg, .col-lg-1, .col-lg-2, .col-lg-3, .col-lg-4, .col-lg-5, .col-lg-6, .col-lg-7, .col-lg-8, .col-lg-9, .col-lg-10, .col-lg-11, .col-lg-12,
+.col-lg-auto, .col-xl, .col-xl-1, .col-xl-2, .col-xl-3, .col-xl-4, .col-xl-5, .col-xl-6, .col-xl-7, .col-xl-8, .col-xl-9, .col-xl-10, .col-xl-11, .col-xl-12,
+.col-xl-auto {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+} 

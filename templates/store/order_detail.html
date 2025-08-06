@@ -1,0 +1,183 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Order Details - ShopCart{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold">
+                    <i class="fas fa-file-alt me-2"></i>Order Details
+                </h2>
+                <a href="{% url 'store:order_history' %}" class="btn btn-outline-primary">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Orders
+                </a>
+            </div>
+
+            <div class="row">
+                <!-- Order Information -->
+                <div class="col-lg-8">
+                    <div class="card shadow-sm border-0 mb-4">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0 fw-bold">
+                                <i class="fas fa-info-circle me-2"></i>Order Information
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold text-muted">Order Number</label>
+                                    <div class="fs-5 fw-bold">{{ order.order_number }}</div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold text-muted">Order Date</label>
+                                    <div>{{ order.created_at|date:"F j, Y" }}</div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold text-muted">Status</label>
+                                    <div>
+                                        <span class="badge bg-{% if order.status == 'delivered' %}success{% elif order.status == 'shipped' %}info{% elif order.status == 'processing' %}warning{% elif order.status == 'cancelled' %}danger{% else %}secondary{% endif %} fs-6">
+                                            {{ order.get_status_display }}
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold text-muted">Total Amount</label>
+                                    <div class="fs-5 fw-bold text-success">Rs. {{ order.total_amount }}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Order Items -->
+                    <div class="card shadow-sm border-0 mb-4">
+                        <div class="card-header bg-info text-white">
+                            <h5 class="mb-0 fw-bold">
+                                <i class="fas fa-shopping-bag me-2"></i>Order Items
+                            </h5>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover mb-0">
+                                    <thead class="table-dark">
+                                        <tr>
+                                            <th class="ps-3">Product</th>
+                                            <th>Price</th>
+                                            <th>Quantity</th>
+                                            <th class="text-end pe-3">Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for item in order.items.all %}
+                                        <tr>
+                                            <td class="ps-3">
+                                                <div class="d-flex align-items-center">
+                                                    <img src="{{ item.product.image.url }}" alt="{{ item.product_name }}" 
+                                                         class="me-3" style="width: 60px; height: 60px; object-fit: cover; border-radius: 6px;">
+                                                    <div>
+                                                        <div class="fw-bold">{{ item.product_name }}</div>
+                                                        <small class="text-muted">SKU: {{ item.product.id }}</small>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="price-display">
+                                                <span class="current-price">Rs. {{ item.price }}</span>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-secondary">{{ item.quantity }}</span>
+                                            </td>
+                                            <td class="text-end fw-bold pe-3">Rs. {{ item.total_price }}</td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Customer & Shipping Info -->
+                <div class="col-lg-4">
+                    <!-- Customer Information -->
+                    <div class="card shadow-sm border-0 mb-4">
+                        <div class="card-header bg-success text-white">
+                            <h6 class="mb-0 fw-bold">
+                                <i class="fas fa-user me-2"></i>Customer Information
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold text-muted">Name</label>
+                                <div>{{ order.first_name }} {{ order.last_name }}</div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-bold text-muted">Email</label>
+                                <div>{{ order.email }}</div>
+                            </div>
+                            <div class="mb-0">
+                                <label class="form-label fw-bold text-muted">Phone</label>
+                                <div>{{ order.phone }}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Shipping Address -->
+                    <div class="card shadow-sm border-0 mb-4">
+                        <div class="card-header bg-warning text-dark">
+                            <h6 class="mb-0 fw-bold">
+                                <i class="fas fa-map-marker-alt me-2"></i>Shipping Address
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-2">
+                                <strong>{{ order.first_name }} {{ order.last_name }}</strong>
+                            </div>
+                            <div class="mb-2">{{ order.address }}</div>
+                            <div class="mb-2">{{ order.city }}, {{ order.state }} {{ order.zip_code }}</div>
+                            <div class="mb-0">{{ order.country }}</div>
+                        </div>
+                    </div>
+
+                    <!-- Order Summary -->
+                    <div class="card shadow-sm border-0">
+                        <div class="card-header bg-dark text-white">
+                            <h6 class="mb-0 fw-bold">
+                                <i class="fas fa-calculator me-2"></i>Order Summary
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted">Subtotal:</span>
+                                <span class="fw-bold">Rs. {{ order.total_amount }}</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted">Shipping:</span>
+                                <span class="fw-bold">Rs. 0.00</span>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between">
+                                <span class="fs-5 fw-bold">Total:</span>
+                                <span class="fs-5 fw-bold text-success">Rs. {{ order.total_amount }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="text-center mt-4">
+                <div class="d-flex justify-content-center gap-3">
+                    <a href="{% url 'store:order_history' %}" class="btn btn-outline-primary">
+                        <i class="fas fa-list me-2"></i>All Orders
+                    </a>
+                    <a href="{% url 'store:home' %}" class="btn btn-primary">
+                        <i class="fas fa-shopping-cart me-2"></i>Continue Shopping
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

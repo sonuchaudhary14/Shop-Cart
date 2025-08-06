@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Orders - ShopCart{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold">
+                    <i class="fas fa-history me-2"></i>My Orders
+                </h2>
+                <a href="{% url 'store:home' %}" class="btn btn-outline-primary">
+                    <i class="fas fa-shopping-cart me-2"></i>Continue Shopping
+                </a>
+            </div>
+
+            {% if orders %}
+                <div class="row">
+                    {% for order in orders %}
+                    <div class="col-lg-6 mb-4">
+                        <div class="card shadow-sm border-0 h-100 hover-lift">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-0 fw-bold">Order #{{ order.order_number }}</h6>
+                                    <small class="text-muted">{{ order.created_at|date:"F j, Y" }}</small>
+                                </div>
+                                <div class="text-end">
+                                    <span class="badge bg-{% if order.status == 'delivered' %}success{% elif order.status == 'shipped' %}info{% elif order.status == 'processing' %}warning{% elif order.status == 'cancelled' %}danger{% else %}secondary{% endif %}">
+                                        {{ order.get_status_display }}
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="row mb-3">
+                                    <div class="col-6">
+                                        <small class="text-muted">Total Amount</small>
+                                        <div class="fw-bold fs-5 text-success">Rs. {{ order.total_amount }}</div>
+                                    </div>
+                                    <div class="col-6">
+                                        <small class="text-muted">Items</small>
+                                        <div class="fw-bold">{{ order.items.count }} items</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <small class="text-muted">Shipping Address</small>
+                                    <div class="small">
+                                        {{ order.address }}, {{ order.city }}, {{ order.state }}
+                                    </div>
+                                </div>
+
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <a href="{% url 'store:order_detail' order.id %}" class="btn btn-primary btn-sm">
+                                        <i class="fas fa-eye me-1"></i>View Details
+                                    </a>
+                                    <small class="text-muted">
+                                        <i class="fas fa-clock me-1"></i>{{ order.created_at|timesince }} ago
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="text-center py-5">
+                    <div class="mb-4">
+                        <i class="fas fa-shopping-bag fa-4x text-muted"></i>
+                    </div>
+                    <h4 class="fw-bold text-muted mb-3">No Orders Yet</h4>
+                    <p class="text-muted mb-4">You haven't placed any orders yet. Start shopping to see your order history here.</p>
+                    <a href="{% url 'store:product_list' %}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-shopping-cart me-2"></i>Start Shopping
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %} 

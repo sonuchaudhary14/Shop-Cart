@@ -1,0 +1,239 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Shopping Cart - ShopCart{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex align-items-center mb-4">
+        <h1 class="mb-0">
+            <i class="fas fa-shopping-cart me-2 text-dark"></i>Shopping Cart
+        </h1>
+        <span class="badge bg-dark ms-3 fs-6">{{ cart.total_items }} items</span>
+    </div>
+
+    {% if cart.items.all %}
+        <div class="row">
+            <!-- Cart Items -->
+            <div class="col-lg-8 mb-4">
+                <div class="card hover-lift">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-shopping-bag me-2"></i>Cart Items</h5>
+                    </div>
+                    <div class="card-body">
+                        {% for item in cart.items.all %}
+                        <div class="cart-item" data-item-id="{{ item.id }}">
+                            <div class="row align-items-center">
+                                <div class="col-4 col-md-2 mb-3 mb-md-0">
+                                    {% if item.product.image %}
+                                        <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" class="img-fluid rounded" style="width: 80px; height: 80px; object-fit: cover;">
+                                    {% else %}
+                                        <img src="{% static 'images/placeholder.svg' %}" alt="{{ item.product.name }}" class="img-fluid rounded" style="width: 80px; height: 80px; object-fit: cover;">
+                                    {% endif %}
+                                </div>
+                                <div class="col-8 col-md-4 mb-3 mb-md-0">
+                                    <h6 class="mb-1">
+                                        <a href="{% url 'store:product_detail' item.product.slug %}" class="text-decoration-none text-dark">
+                                            {{ item.product.name }}
+                                        </a>
+                                    </h6>
+                                    <small class="text-muted">{{ item.product.category.name }}</small>
+                                    <div class="text-warning mt-1">
+                                        {% for i in "12345" %}
+                                            {% if forloop.counter <= item.product.rating %}
+                                                <i class="fas fa-star"></i>
+                                            {% else %}
+                                                <i class="far fa-star"></i>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-2 mb-3 mb-md-0">
+                                    <div class="text-center">
+                                        <label class="form-label small fw-semibold mb-2">Quantity</label>
+                                        <div class="input-group input-group-sm" style="width: 120px;">
+                                            <button class="btn btn-outline-secondary quantity-btn" type="button" onclick="updateQuantity({{ item.id }}, -1)">-</button>
+                                            <input type="number" class="form-control quantity-input" value="{{ item.quantity }}" min="1" max="{{ item.product.stock }}" onchange="updateQuantity({{ item.id }}, 0, this.value)">
+                                            <button class="btn btn-outline-secondary quantity-btn" type="button" onclick="updateQuantity({{ item.id }}, 1)">+</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-2 text-center mb-3 mb-md-0">
+                                    <div class="price-info">
+                                        <label class="form-label small fw-semibold mb-2">Price</label>
+                                        {% if item.product.sale_price %}
+                                            <span class="text-decoration-line-through text-muted small">Rs. {{ item.product.price }}</span><br>
+                                            <span class="fw-bold text-danger">Rs. {{ item.product.sale_price }}</span>
+                                        {% else %}
+                                            <span class="fw-bold text-dark">Rs. {{ item.product.price }}</span>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-2 text-center mb-3 mb-md-0">
+                                    <div class="fw-bold fs-5 text-success">Rs. {{ item.total_price }}</div>
+                                </div>
+                                <div class="col-6 col-md-1 text-end">
+                                    <button class="btn btn-outline-danger btn-sm" onclick="removeItem({{ item.id }})" title="Remove item">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="col-lg-4">
+                <div class="card hover-lift">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-receipt me-2"></i>Order Summary</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Subtotal:</span>
+                            <span class="fw-semibold">Rs. {{ cart.total_price }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Shipping:</span>
+                            <span class="text-success fw-semibold">Free</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Tax:</span>
+                            <span class="fw-semibold">Rs. 0.00</span>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-3">
+                            <strong class="fs-5">Total:</strong>
+                            <strong class="fs-5 text-dark">Rs. {{ cart.total_price }}</strong>
+                        </div>
+
+                        <!-- Promo Code -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Promo Code</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" placeholder="Enter code">
+                                <button class="btn btn-outline-primary" type="button">Apply</button>
+                            </div>
+                        </div>
+
+                        <!-- Checkout Button -->
+                        {% if user.is_authenticated %}
+                            <a href="{% url 'store:checkout' %}" class="btn btn-primary w-100 mb-2">
+                                <i class="fas fa-credit-card me-2"></i>Proceed to Checkout
+                            </a>
+                        {% else %}
+                            <a href="{% url 'login' %}" class="btn btn-primary w-100 mb-2">
+                                <i class="fas fa-sign-in-alt me-2"></i>Login to Checkout
+                            </a>
+                        {% endif %}
+
+                        <a href="{% url 'store:product_list' %}" class="btn btn-outline-primary w-100">
+                            <i class="fas fa-arrow-left me-2"></i>Continue Shopping
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <!-- Empty Cart -->
+        <div class="text-center py-5">
+            <div class="empty-state">
+                <i class="fas fa-shopping-cart"></i>
+                <h3>Your cart is empty</h3>
+                <p class="text-muted">Looks like you haven't added any items to your cart yet.</p>
+                <a href="{% url 'store:product_list' %}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-shopping-bag me-2"></i>Start Shopping
+                </a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function updateQuantity(itemId, delta, newValue) {
+    let quantity;
+    if (newValue !== null && newValue !== undefined) {
+        quantity = parseInt(newValue);
+    } else {
+        const input = document.querySelector('[data-item-id="' + itemId + '"] .quantity-input');
+        quantity = parseInt(input.value) + delta;
+    }
+    
+    if (quantity < 1) return;
+    
+    $.ajax({
+        url: '{% url "store:update_cart_item" %}',
+        method: 'POST',
+        data: JSON.stringify({
+            item_id: itemId,
+            quantity: quantity
+        }),
+        contentType: 'application/json',
+        headers: {
+            'X-CSRFToken': $('[name=csrfmiddlewaretoken]').val()
+        },
+        success: function(response) {
+            if (response.success) {
+                // Update cart badge
+                $('#cartBadge').text(response.cart_total_items);
+                
+                // Update item total
+                const itemElement = document.querySelector('[data-item-id="' + itemId + '"]');
+                const totalElement = itemElement.querySelector('.col-md-2:last-child .fw-bold');
+                totalElement.textContent = 'Rs. ' + response.item_total;
+                
+                // Update cart total
+                location.reload(); // Simple approach - reload to update totals
+            }
+        },
+        error: function() {
+            alert('Error updating cart item');
+        }
+    });
+}
+
+function removeItem(itemId) {
+    if (!confirm('Are you sure you want to remove this item from your cart?')) {
+        return;
+    }
+    
+    $.ajax({
+        url: '{% url "store:remove_from_cart" %}',
+        method: 'POST',
+        data: JSON.stringify({
+            item_id: itemId
+        }),
+        contentType: 'application/json',
+        headers: {
+            'X-CSRFToken': $('[name=csrfmiddlewaretoken]').val()
+        },
+        success: function(response) {
+            if (response.success) {
+                // Update cart badge
+                $('#cartBadge').text(response.cart_total_items);
+                
+                // Remove item from DOM
+                const itemElement = document.querySelector('[data-item-id="' + itemId + '"]');
+                itemElement.remove();
+                
+                // Check if cart is empty
+                const remainingItems = document.querySelectorAll('.cart-item');
+                if (remainingItems.length === 0) {
+                    location.reload(); // Reload to show empty cart message
+                } else {
+                    // Update cart total
+                    location.reload();
+                }
+            }
+        },
+        error: function() {
+            alert('Error removing item from cart');
+        }
+    });
+}
+</script>
+{% endblock %} 
